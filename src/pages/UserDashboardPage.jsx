@@ -1,14 +1,17 @@
 import React from 'react';
-import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter from '../components/SiteFooter.jsx';
 import ContactAccessibilityBar from '../components/ContactAccessibilityBar.jsx';
+import UserHeader from '../components/UserHeader.jsx';
+import UserLeftNav from '../components/UserLeftNav.jsx';
 
 /** Converted from the supplied userdashboard.html; original wording and structure retained. */
 export default function UserDashboardPage() {
   return (
-    <div className="registration-page">
-       <ContactAccessibilityBar /> <SiteHeader /> <main id="main-content">
-  <section className="registration-hero" aria-labelledby="registration-title"> </section>
+    <div className="registration-page user-dashboard-page">
+       <ContactAccessibilityBar /> <UserHeader />
+  <div className="user-dashboard-shell">
+    <UserLeftNav />
+    <main className="user-dashboard-main" id="main-content">
   <section className="application-section registration-application">
     <div className="registration-container application-layout registration-layout">
       <div className="registration-content">
@@ -196,7 +199,9 @@ export default function UserDashboardPage() {
       </aside>
     </div>
   </section>
-</main> <SiteFooter />  
+</main>
+  </div>
+  <SiteFooter />
     </div>
   );
 }

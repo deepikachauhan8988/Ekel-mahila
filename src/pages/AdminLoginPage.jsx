@@ -1,10 +1,50 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import SiteHeader from '../components/SiteHeader.jsx';
-import SiteFooter from '../components/SiteFooter.jsx';
 import ContactAccessibilityBar from '../components/ContactAccessibilityBar.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 
 /** Converted from the supplied admin-login.html; original wording and structure retained. */
 export default function AdminLoginPage() {
+  const { user, loading, login, logout, restoreSession } = useAuth();
+  const [status, setStatus] = useState('');
+  const [isError, setIsError] = useState(false);
+
+  useEffect(() => {
+    restoreSession().catch((error) => {
+      setIsError(true);
+      setStatus(error.message || 'Unable to verify the existing admin session.');
+    });
+  }, [restoreSession]);
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setStatus('');
+    setIsError(false);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      await login(formData.get('email_or_phone').trim(), formData.get('password'));
+      setStatus('Login successful. Your admin session is active.');
+      form.reset();
+    } catch (error) {
+      setIsError(true);
+      setStatus(error.message || 'Unable to sign in. Please try again.');
+    }
+  }
+
+  async function handleLogout() {
+    setStatus('');
+    setIsError(false);
+    try {
+      await logout();
+      setStatus('You have been logged out.');
+    } catch (error) {
+      setIsError(true);
+      setStatus(error.message || 'Unable to log out. Please try again.');
+    }
+  }
+
   return (
     <div className="scheme-detail-page">
        <ContactAccessibilityBar /> <SiteHeader /> <main id="main-content">
@@ -47,7 +87,7 @@ export default function AdminLoginPage() {
             <p className="scheme-detail-kicker">Official administrative access</p>
             <h1>UWCDS</h1>
             <p className="admin-login-full-name">Uttarakhand Women and Child Development Society</p>
-            <p>Choose a role to securely sign in to a Directorate or Society account.</p>
+            <p>Secure sign-in for authorized administrator accounts.</p>
           </div>
         </div>
         <div className="admin-login-grid">
@@ -56,20 +96,19 @@ export default function AdminLoginPage() {
               <span className="admin-login-icon" aria-hidden="true"><i className="fa-solid fa-building-columns"></i></span>
               <div>
                 <h2 id="admin-login-title">Admin Sign In</h2>
-                <p>Select your organization</p>
+                <p>Administrator access</p>
               </div>
             </div>
-            <form className="admin-login-form" data-admin-login-form="" aria-describedby="admin-login-demo-notice">
-              <fieldset className="admin-login-role-switch"> <legend>Login role</legend> <label><input type="radio" name="admin-role" value="directorate" checked /><span lang="en">Directorate</span></label> <label><input type="radio" name="admin-role" value="society" /><span lang="en">Society</span></label> <label><input type="radio" name="admin-role" value="dpo" /><span lang="en">DPO</span></label> </fieldset>
-              <div data-admin-otp-step="mobile"> <label className="field"><span>Mobile number</span><input name="mobile" type="tel" inputMode="numeric" autoComplete="tel" pattern="[6-9][0-9]{9}" maxLength="10" required placeholder="Enter your 10-digit mobile number" /></label> <button className="admin-login-submit" type="submit">Send OTP</button> </div>
-              <div className="admin-login-otp-step" data-admin-otp-step="code" hidden>
-                <p className="admin-login-otp-prompt">Enter the 6-digit OTP for <strong data-admin-otp-mobile=""></strong>.</p>
-                <label className="field"><span>One-time password (OTP)</span><input name="otp" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxLength="6" required disabled placeholder="Enter 6-digit OTP" /></label>
-                <button className="admin-login-submit" type="submit">Verify OTP & Sign In</button>
-                <button className="admin-login-secondary" type="button" data-admin-back-to-mobile="">Change mobile number</button>
-              </div>
-              <p className="admin-login-notice" id="admin-login-demo-notice">Demo only: OTP delivery and account authentication are not connected. No SMS will be sent and you will not be signed in.</p>
-              <p className="admin-login-status" data-admin-login-status="" role="status" aria-live="polite" hidden></p>
+            <form className="admin-login-form" onSubmit={handleSubmit}>
+              <label className="field"><span>Email or phone</span><input name="email_or_phone" type="text" autoComplete="username" required placeholder="Enter your email or phone number" disabled={loading || Boolean(user)} /></label>
+              <label className="field"><span>Password</span><input name="password" type="password" autoComplete="current-password" required placeholder="Enter your password" disabled={loading || Boolean(user)} /></label>
+              <p className="admin-login-notice">Sign in with your authorized administrator account. Your session is secured using HTTP cookies.</p>
+              {user && <p className="admin-login-notice">Signed in as {user.username || user.unique_id} ({user.role}).</p>}
+              <button className="admin-login-submit" type="submit" disabled={loading || Boolean(user)}>
+                {loading ? 'Please wait…' : 'Sign In'}
+              </button>
+              {user && <button className="admin-login-secondary" type="button" onClick={handleLogout} disabled={loading}>Sign Out</button>}
+              <p className={`admin-login-status${isError ? ' error' : ''}`} role="status" aria-live="polite" hidden={!status}>{status}</p>
             </form>
           </section>
         </div>

@@ -411,41 +411,6 @@ if (registrationForm) {
 
 const passwordLoginForm = document.querySelector("#password-login-form");
 
-document.querySelectorAll("[data-admin-login-form]").forEach((form) => {
-    const mobileStep = form.querySelector('[data-admin-otp-step="mobile"]');
-    const otpStep = form.querySelector('[data-admin-otp-step="code"]');
-    const mobileInput = form.querySelector('[name="mobile"]');
-    const otpInput = form.querySelector('[name="otp"]');
-    const otpMobile = form.querySelector("[data-admin-otp-mobile]");
-    form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const status = form.querySelector("[data-admin-login-status]");
-        if (otpStep.hidden) {
-            if (!mobileInput.reportValidity()) return;
-            otpMobile.textContent = mobileInput.value;
-            mobileInput.disabled = true;
-            otpInput.disabled = false;
-            mobileStep.hidden = true;
-            otpStep.hidden = false;
-            status.textContent = "Demo only: No SMS was sent. This screen previews the OTP entry step.";
-        } else {
-            if (!otpInput.reportValidity()) return;
-            status.textContent = "Demo only: OTP verification is not connected. You are not signed in.";
-        }
-        status.hidden = false;
-    });
-
-    form.querySelector("[data-admin-back-to-mobile]").addEventListener("click", () => {
-        mobileInput.disabled = false;
-        otpInput.disabled = true;
-        otpInput.value = "";
-        mobileStep.hidden = false;
-        otpStep.hidden = true;
-        form.querySelector("[data-admin-login-status]").hidden = true;
-        mobileInput.focus();
-    });
-});
-
 if (passwordLoginForm) {
     const message = passwordLoginForm.querySelector("[data-password-login-message]");
 

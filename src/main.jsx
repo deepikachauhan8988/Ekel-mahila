@@ -1,9 +1,12 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
 import './styles/index.css';
 import './styles/react-overrides.css';
 
 createRoot(document.getElementById('root')).render(
-  <App />
+  <AuthProvider>
+    <App />
+  </AuthProvider>
 );

@@ -1,0 +1,94 @@
+import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import {
+  getAuthenticatedUser,
+  hasCsrfToken,
+  isUnauthenticatedError,
+  loginAdmin,
+  logoutAdmin,
+  refreshSession,
+} from '../services/authApi.js';
+
+const AuthContext = createContext(null);
+
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const restoreSession = useCallback(async () => {
+    setLoading(true);
+    try {
+      try {
+        const authenticatedUser = await getAuthenticatedUser();
+        setUser(authenticatedUser);
+        return authenticatedUser;
+      } catch (error) {
+        if (!isUnauthenticatedError(error) && error.status !== 403) throw error;
+        if (!hasCsrfToken()) {
+          setUser(null);
+          return null;
+        }
+      }
+
+      try {
+        await refreshSession();
+      } catch (error) {
+        if (isUnauthenticatedError(error)) {
+          setUser(null);
+          return null;
+        }
+        throw error;
+      }
+
+      const authenticatedUser = await getAuthenticatedUser();
+      if (authenticatedUser.role !== 'admin') {
+        throw new Error('The active session is not an administrator account.');
+      }
+      setUser(authenticatedUser);
+      return authenticatedUser;
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const login = useCallback(async (emailOrPhone, password) => {
+    setLoading(true);
+    try {
+      const result = await loginAdmin(emailOrPhone, password);
+      if (!result.success || result.role !== 'admin') {
+        throw new Error(result.message || 'The server did not confirm an admin login.');
+      }
+
+      const authenticatedUser = await getAuthenticatedUser();
+      if (authenticatedUser.role !== 'admin') {
+        throw new Error('The authenticated account does not have the admin role.');
+      }
+      setUser(authenticatedUser);
+      return authenticatedUser;
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const logout = useCallback(async () => {
+    setLoading(true);
+    try {
+      await logoutAdmin();
+      setUser(null);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const value = useMemo(
+    () => ({ user, loading, login, logout, restoreSession }),
+    [user, loading, login, logout, restoreSession]
+  );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
+
+export function useAuth() {
+  const context = useContext(AuthContext);
+  if (!context) throw new Error('useAuth must be used within an AuthProvider.');
+  return context;
+}
