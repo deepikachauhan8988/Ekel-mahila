@@ -1,11 +1,83 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import SiteFooter from '../components/SiteFooter.jsx';
 import ContactAccessibilityBar from '../components/ContactAccessibilityBar.jsx';
 import UserHeader from '../components/UserHeader.jsx';
 import UserLeftNav from '../components/UserLeftNav.jsx';
+import { getMyRegistration } from '../services/authApi.js';
+
+const DISTRICT_LABELS = {
+  almora: 'अल्मोड़ा',
+  bageshwar: 'बागेश्वर',
+  chamoli: 'चमोली',
+  champawat: 'चम्पावत',
+  dehradun: 'देहरादून',
+  haridwar: 'हरिद्वार',
+  nainital: 'नैनीताल',
+  'pauri garhwal': 'पौड़ी गढ़वाल',
+  pithoragarh: 'पिथौरागढ़',
+  rudraprayag: 'रुद्रप्रयाग',
+  'tehri garhwal': 'टिहरी गढ़वाल',
+  'udham singh nagar': 'ऊधम सिंह नगर',
+  uttarkashi: 'उत्तरकाशी',
+};
 
 /** Converted from the supplied userdashboard.html; original wording and structure retained. */
 export default function UserDashboardPage() {
+  const applicationFormRef = useRef(null);
+  const [registrationMessage, setRegistrationMessage] = useState('पंजीकरण विवरण लोड हो रहा है…');
+  const [registrationError, setRegistrationError] = useState(false);
+  const [maskedAadhaar, setMaskedAadhaar] = useState('');
+
+  useEffect(() => {
+    let isMounted = true;
+
+    getMyRegistration()
+      .then((registration) => {
+        if (!isMounted) return;
+        if (!registration) {
+          setRegistrationMessage('कोई पंजीकरण विवरण नहीं मिला।');
+          return;
+        }
+
+        const form = applicationFormRef.current;
+        const fillField = (name, value) => {
+          if (typeof value !== 'string' || !value.trim()) return;
+          const field = form?.elements.namedItem(name);
+          if (field && !field.value) field.value = value.trim();
+        };
+
+        fillField('fullName', registration.mahila_name);
+        fillField('mobile', registration.mobile);
+        fillField('email', registration.email);
+        form?.elements.namedItem('fullName')?.dispatchEvent(new Event('input', { bubbles: true }));
+
+        const district = typeof registration.district === 'string'
+          ? DISTRICT_LABELS[registration.district.trim().toLowerCase()]
+          : '';
+        fillField('district', district);
+
+        if (typeof registration.adhar_no === 'string') {
+          const aadhaar = registration.adhar_no.trim();
+          if (/^\d{12}$/.test(aadhaar)) {
+            fillField('aadhaar', aadhaar);
+          } else {
+            setMaskedAadhaar(aadhaar);
+          }
+        }
+
+        setRegistrationMessage('पंजीकरण विवरण सफलतापूर्वक लोड हुआ।');
+      })
+      .catch((error) => {
+        if (!isMounted) return;
+        setRegistrationError(true);
+        setRegistrationMessage(error.message || 'पंजीकरण विवरण लोड नहीं हो सका।');
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <div className="registration-page user-dashboard-page">
        <ContactAccessibilityBar /> <UserHeader />
@@ -22,7 +94,7 @@ export default function UserDashboardPage() {
           <a href="#step-title-3"><span><i className="fa-solid fa-file-upload" aria-hidden="true"></i></span><b>दस्तावेज<br />एवं घोषणा</b></a>
           <a href="#business-details-title" data-process-business=""><span><i className="fa-solid fa-store" aria-hidden="true"></i></span><b>व्यवसाय विवरण<br />सम्बन्धी प्रपत्र</b></a>
         </div>
-        <form className="application-card registration-form" id="application-form" noValidate>
+        <form className="application-card registration-form" id="application-form" noValidate ref={applicationFormRef}>
           <div className="form-topline">
             <div>
               <p className="section-kicker">मुख्यमंत्री एकल महिला स्वरोजगार योजना</p>
@@ -39,8 +111,9 @@ export default function UserDashboardPage() {
               <span aria-hidden="true">01</span>
               <h3 id="step-title-1">व्यक्तिगत जानकारी</h3>
               <p>आवेदक की पहचान और स्थायी पते का विवरण।</p>
+              <p className="form-hint" role={registrationError ? 'alert' : 'status'}>{registrationMessage}</p>
             </div>
-            <div className="fields-grid"> <label className="field"><span>महिला का नाम <b>*</b></span><input name="fullName" type="text" autoComplete="name" required placeholder="प्रमाण-पत्र के अनुसार नाम" /></label> <label className="field"><span>पिता / पति का नाम <b>*</b></span><input name="guardianName" type="text" required placeholder="पिता या पति का पूरा नाम" /></label> <label className="field"><span>माता का नाम <b>*</b></span><input name="motherName" type="text" required placeholder="माता का पूरा नाम" /></label> <label className="field"><span>ग्राम / वार्ड का नाम <b>*</b></span><input name="villageWard" type="text" autoComplete="address-level3" required placeholder="गांव या वार्ड का नाम" /></label> <label className="field"><span>बाल विकास परियोजना का नाम <b>*</b></span><input name="developmentProject" type="text" required placeholder="परियोजना का नाम" /></label> <label className="field"><span>जनपद का नाम <b>*</b></span><select name="district" required><option value="">जनपद चुनें</option><option>अल्मोड़ा</option><option>बागेश्वर</option><option>चमोली</option><option>चम्पावत</option><option>देहरादून</option><option>हरिद्वार</option><option>नैनीताल</option><option>पौड़ी गढ़वाल</option><option>पिथौरागढ़</option><option>रुद्रप्रयाग</option><option>टिहरी गढ़वाल</option><option>ऊधम सिंह नगर</option><option>उत्तरकाशी</option></select></label> <label className="field"><span>आधार कार्ड संख्या <b>*</b></span><input name="aadhaar" type="text" inputMode="numeric" autoComplete="off" pattern="[0-9]{12}" maxLength="12" required placeholder="12 अंकों की संख्या" aria-describedby="aadhaar-hint" /><small id="aadhaar-hint">केवल 12 अंकों की संख्या दर्ज करें।</small></label> <label className="field"><span>मोबाइल नम्बर <b>*</b></span><input name="mobile" type="tel" inputMode="numeric" autoComplete="tel" pattern="[6-9][0-9]{9}" maxLength="10" required placeholder="10 अंकों का मोबाइल नम्बर" /></label> <label className="field"><span>जन्म तिथि (प्रमाण की प्रति संलग्न करें) <b>*</b></span><input name="birthDate" type="date" required /></label> </div>
+            <div className="fields-grid"> <label className="field"><span>महिला का नाम <b>*</b></span><input name="fullName" type="text" autoComplete="name" required placeholder="प्रमाण-पत्र के अनुसार नाम" /></label> <label className="field"><span>पिता / पति का नाम <b>*</b></span><input name="guardianName" type="text" required placeholder="पिता या पति का पूरा नाम" /></label> <label className="field"><span>माता का नाम <b>*</b></span><input name="motherName" type="text" required placeholder="माता का पूरा नाम" /></label> <label className="field"><span>ग्राम / वार्ड का नाम <b>*</b></span><input name="villageWard" type="text" autoComplete="address-level3" required placeholder="गांव या वार्ड का नाम" /></label> <label className="field"><span>बाल विकास परियोजना का नाम <b>*</b></span><input name="developmentProject" type="text" required placeholder="परियोजना का नाम" /></label> <label className="field"><span>जनपद का नाम <b>*</b></span><select name="district" required><option value="">जनपद चुनें</option><option>अल्मोड़ा</option><option>बागेश्वर</option><option>चमोली</option><option>चम्पावत</option><option>देहरादून</option><option>हरिद्वार</option><option>नैनीताल</option><option>पौड़ी गढ़वाल</option><option>पिथौरागढ़</option><option>रुद्रप्रयाग</option><option>टिहरी गढ़वाल</option><option>ऊधम सिंह नगर</option><option>उत्तरकाशी</option></select></label> <label className="field"><span>आधार कार्ड संख्या <b>*</b></span><input name="aadhaar" type="text" inputMode="numeric" autoComplete="off" pattern="[0-9]{12}" maxLength="12" required placeholder="12 अंकों की संख्या" aria-describedby="aadhaar-hint" /><small id="aadhaar-hint">केवल 12 अंकों की संख्या दर्ज करें।{maskedAadhaar ? ` पंजीकृत आधार: ${maskedAadhaar}` : ''}</small></label> <label className="field"><span>मोबाइल नम्बर <b>*</b></span><input name="mobile" type="tel" inputMode="numeric" autoComplete="tel" pattern="[6-9][0-9]{9}" maxLength="10" required placeholder="10 अंकों का मोबाइल नम्बर" /></label> <label className="field"><span>ईमेल</span><input name="email" type="email" autoComplete="email" /></label> <label className="field"><span>जन्म तिथि (प्रमाण की प्रति संलग्न करें) <b>*</b></span><input name="birthDate" type="date" required /></label> </div>
           </section>
           <section className="form-step" data-form-step="1" aria-labelledby="step-title-2">
             <div className="form-step-heading">

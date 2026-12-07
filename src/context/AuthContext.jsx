@@ -1,6 +1,8 @@
 import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import {
   getAuthenticatedUser,
+  getMyRegistration,
+  saveStep1,
   hasCsrfToken,
   isUnauthenticatedError,
   loginAdmin,
@@ -74,8 +76,8 @@ export function AuthProvider({ children }) {
     setLoading(true);
     try {
       const result = await loginUserRequest(username, password);
-      if (result.role && result.role !== 'user') {
-        throw new Error('The server did not confirm a user login.');
+      if (!result || result.success === false) {
+        throw new Error(result && result.message ? result.message : 'The server did not confirm a user login.');
       }
 
       const authenticatedUser = { role: 'user', username };
@@ -96,9 +98,26 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
+  const fetchMyRegistration = useCallback(async () => {
+    return await getMyRegistration();
+  }, []);
+
+  const submitStep1 = useCallback(async (payload) => {
+    return await saveStep1(payload);
+  }, []);
+
   const value = useMemo(
-    () => ({ user, loading, login, loginUser, logout, restoreSession }),
-    [user, loading, login, loginUser, logout, restoreSession]
+    () => ({
+      user,
+      loading,
+      login,
+      loginUser,
+      logout,
+      restoreSession,
+      fetchMyRegistration,
+      submitStep1,
+    }),
+    [user, loading, login, loginUser, logout, restoreSession, fetchMyRegistration, submitStep1]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

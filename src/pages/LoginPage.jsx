@@ -3,10 +3,12 @@ import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter from '../components/SiteFooter.jsx';
 import ContactAccessibilityBar from '../components/ContactAccessibilityBar.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useNavigate } from 'react-router-dom';
 
 /** Converted from the supplied login.html; original wording and structure retained. */
 export default function LoginPage() {
   const { loginUser, loading } = useAuth();
+  const navigate = useNavigate();
   const [status, setStatus] = useState('');
   const [isError, setIsError] = useState(false);
 
@@ -22,7 +24,7 @@ export default function LoginPage() {
 
     try {
       await loginUser(username, formData.get('password'));
-      window.location.assign('/userdashboard');
+      navigate('/userdashboard');
     } catch (error) {
       setIsError(true);
       setStatus(error.message || 'लॉगिन नहीं हो सका। कृपया फिर से प्रयास करें।');

@@ -79,6 +79,28 @@ export function getAuthenticatedUser() {
   return request('test-cookie-auth');
 }
 
+export async function getMyRegistration() {
+  const result = await request('my-registration');
+  if (result.success !== true || !Array.isArray(result.data)) {
+    throw new Error('The registration service returned an invalid response.');
+  }
+
+  const registration = result.data[0];
+  if (registration == null) return null;
+  if (typeof registration !== 'object' || Array.isArray(registration)) {
+    throw new Error('The registration service returned an invalid record.');
+  }
+
+  return registration;
+}
+
+export function saveStep1(payload) {
+  return request('application/step1', {
+    method: 'POST',
+    body: payload,
+  });
+}
+
 export function logoutSession() {
   return request('logout', { method: 'POST', csrf: true });
 }
