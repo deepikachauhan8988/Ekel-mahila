@@ -869,7 +869,7 @@ img { max-width: 100%; height: auto; display: block; }
 .page-banner h1 { margin-bottom: 3px; color: var(--blue-dark); font-size: 35px; font-weight: 600; }
 .page-banner > .container > p:last-child { margin-bottom: 0; color: var(--muted); font-size: 13px; }
 .application-section { padding-block: 40px 72px; background: #fafbfd; }
-.application-layout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; align-items: start; gap: 24px; }
+.application-layout { grid-template-columns: minmax(0, 1fr) 270px; align-items: start; gap: 24px; }
 .application-card { min-width: 0; padding: 28px 32px 22px; border: 1px solid #e0e8f0; border-radius: var(--radius-md); background: #fff; box-shadow: var(--shadow-sm); }
 .form-topline { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #e8eff8; }
 .form-topline .section-kicker { margin-bottom: 2px; font-size: 10px; }
@@ -1464,7 +1464,7 @@ img { max-width: 100%; height: auto; display: block; }
 .registration-hero-art { position: absolute; top: 0; right: 0; width: min(55%, 430px); height: 100%; }
 
 .registration-application { padding: 12px 0 30px; background: linear-gradient(135deg, #f8f8ff 0%, #efefff 56%, #f6f7ff 100%); }
-.registration-layout { display: grid; grid-template-columns: 148px minmax(0, 1fr); align-items: start; gap: 14px; }
+.registration-layout { grid-template-columns: 148px minmax(0, 1fr); align-items: start; gap: 14px; }
 .registration-content { grid-column: 2; grid-row: 1; min-width: 0; display: grid; gap: 18px; }
 .registration-centered-content { width: min(100%, 880px); margin-inline: auto; }
 .registration-form { grid-column: auto; grid-row: auto; min-width: 0; padding: 10px; border: 1px solid #d5d9ff; border-radius: 14px; background: rgba(255,255,255,.92); box-shadow: 0 3px 12px rgba(50, 44, 153, .13); }
