@@ -4,7 +4,8 @@ import {
   hasCsrfToken,
   isUnauthenticatedError,
   loginAdmin,
-  logoutAdmin,
+  loginUser as loginUserRequest,
+  logoutSession,
   refreshSession,
 } from '../services/authApi.js';
 
@@ -69,10 +70,26 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
+  const loginUser = useCallback(async (username, password) => {
+    setLoading(true);
+    try {
+      const result = await loginUserRequest(username, password);
+      if (result.role && result.role !== 'user') {
+        throw new Error('The server did not confirm a user login.');
+      }
+
+      const authenticatedUser = { role: 'user', username };
+      setUser(authenticatedUser);
+      return authenticatedUser;
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   const logout = useCallback(async () => {
     setLoading(true);
     try {
-      await logoutAdmin();
+      await logoutSession();
       setUser(null);
     } finally {
       setLoading(false);
@@ -80,8 +97,8 @@ export function AuthProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user, loading, login, logout, restoreSession }),
-    [user, loading, login, logout, restoreSession]
+    () => ({ user, loading, login, loginUser, logout, restoreSession }),
+    [user, loading, login, loginUser, logout, restoreSession]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

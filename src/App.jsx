@@ -1,51 +1,114 @@
-import React, { useEffect } from 'react';
-import HomePage from './pages/HomePage.jsx';
-import AboutPage from './pages/AboutPage.jsx';
-import RegistrationPage from './pages/RegistrationPage.jsx';
-import LoginPage from './pages/LoginPage.jsx';
-import AdminLoginPage from './pages/AdminLoginPage.jsx';
-import UserDashboardPage from './pages/UserDashboardPage.jsx';
-import EkalMahilaSchemePage from './pages/EkalMahilaSchemePage.jsx';
-import IntegratedDevelopmentPage from './pages/IntegratedDevelopmentPage.jsx';
-import SustainableLivelihoodPage from './pages/SustainableLivelihoodPage.jsx';
-import MeriSaheliPage from './pages/MeriSaheliPage.jsx';
-import AnganwadiKalyanPage from './pages/AnganwadiKalyanPage.jsx';
-import BalKalyanPage from './pages/BalKalyanPage.jsx';
-import WomenChildFundPage from './pages/WomenChildFundPage.jsx';
-import { initializePageInteractions } from './utils/pageInteractions.js';
 
-const routes = {
-  '/': HomePage,
-  '/about-uwcds': AboutPage,
-  '/registration': RegistrationPage,
-  '/login': LoginPage,
-  '/admin-login': AdminLoginPage,
-  '/userdashboard': UserDashboardPage,
-  '/mukhyamantri-ekal-mahila-swarojgar-yojana': EkalMahilaSchemePage,
-  '/uttarakhand-mahila-samekit-vikas-yojana': IntegratedDevelopmentPage,
-  '/mukhyamantri-mahila-satat-ajivika-yojana': SustainableLivelihoodPage,
-  '/meri-saheli-sanitary-napkin-yojana': MeriSaheliPage,
-  '/anganwadi-kalyan-kosh': AnganwadiKalyanPage,
-  '/bal-kalyan-nidhi': BalKalyanPage,
-  '/mukhyamantri-mahila-bal-bahumukhi-nidhi': WomenChildFundPage,
+import React from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+} from "react-router-dom";
+
+import HomePage from "./pages/HomePage.jsx";
+import AboutPage from "./pages/AboutPage.jsx";
+import RegistrationPage from "./pages/RegistrationPage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
+import AdminLoginPage from "./pages/AdminLoginPage.jsx";
+import UserDashboardPage from "./pages/UserDashboardPage.jsx";
+
+import EkalMahilaSchemePage from "./pages/EkalMahilaSchemePage.jsx";
+import IntegratedDevelopmentPage from "./pages/IntegratedDevelopmentPage.jsx";
+import SustainableLivelihoodPage from "./pages/SustainableLivelihoodPage.jsx";
+import MeriSaheliPage from "./pages/MeriSaheliPage.jsx";
+import AnganwadiKalyanPage from "./pages/AnganwadiKalyanPage.jsx";
+import BalKalyanPage from "./pages/BalKalyanPage.jsx";
+import WomenChildFundPage from "./pages/WomenChildFundPage.jsx";
+
+import { initializePageInteractions } from "./utils/pageInteractions.js";
+
+// import "bootstrap/dist/css/bootstrap.min.css";
+
+// Routes configuration
+const AppContent = () => {
+  const location = useLocation();
+
+  React.useEffect(() => {
+    initializePageInteractions();
+  }, [location.pathname]);
+
+  const isLoginRoute = [
+    "/login",
+    "/admin-login",
+  ].includes(location.pathname.toLowerCase());
+
+  const isDashboardRoute = [
+    "/userdashboard",
+  ].includes(location.pathname.toLowerCase());
+
+  return (
+    <Routes>
+      {/* Public Routes */}
+      <Route path="/" element={<HomePage />} />
+      <Route path="/about-uwcds" element={<AboutPage />} />
+
+      {/* Authentication Routes */}
+      <Route path="/registration" element={<RegistrationPage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/admin-login" element={<AdminLoginPage />} />
+
+      {/* Dashboard */}
+      <Route path="/userdashboard" element={<UserDashboardPage />} />
+
+      {/* Scheme Routes */}
+      <Route
+        path="/mukhyamantri-ekal-mahila-swarojgar-yojana"
+        element={<EkalMahilaSchemePage />}
+      />
+
+      <Route
+        path="/uttarakhand-mahila-samekit-vikas-yojana"
+        element={<IntegratedDevelopmentPage />}
+      />
+
+      <Route
+        path="/mukhyamantri-mahila-satat-ajivika-yojana"
+        element={<SustainableLivelihoodPage />}
+      />
+
+      <Route
+        path="/meri-saheli-sanitary-napkin-yojana"
+        element={<MeriSaheliPage />}
+      />
+
+      <Route
+        path="/anganwadi-kalyan-kosh"
+        element={<AnganwadiKalyanPage />}
+      />
+
+      <Route
+        path="/bal-kalyan-nidhi"
+        element={<BalKalyanPage />}
+      />
+
+      <Route
+        path="/mukhyamantri-mahila-bal-bahumukhi-nidhi"
+        element={<WomenChildFundPage />}
+      />
+
+      {/* Legacy URL Redirects */}
+      <Route path="/index.html" element={<Navigate to="/" replace />} />
+
+      {/* 404 / Invalid Route */}
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
 };
 
-export default function App() {
-  const pathname = window.location.pathname.toLowerCase();
-  const legacyPage = pathname.split('/').filter(Boolean).pop();
-  const cleanPath = pathname === '/index.html'
-    ? '/'
-    : pathname.endsWith('.html')
-      ? `/${legacyPage.slice(0, -5)}`
-      : pathname.replace(/\/+$/, '') || '/';
-
-  useEffect(() => {
-    if (pathname.endsWith('.html')) {
-      window.history.replaceState(null, '', `${cleanPath}${window.location.search}${window.location.hash}`);
-    }
-    initializePageInteractions();
-  }, []);
-
-  const Page = routes[cleanPath] || HomePage;
-  return <Page />;
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  );
 }
+
+export default App;

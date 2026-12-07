@@ -409,45 +409,6 @@ if (registrationForm) {
     });
 }
 
-const passwordLoginForm = document.querySelector("#password-login-form");
-
-if (passwordLoginForm) {
-    const message = passwordLoginForm.querySelector("[data-password-login-message]");
-
-    passwordLoginForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const invalidField = Array.from(passwordLoginForm.elements).find(
-            (field) => field.willValidate && !field.checkValidity()
-        );
-        if (invalidField) {
-            invalidField.reportValidity();
-            invalidField.focus();
-            return;
-        }
-
-        message.textContent = "";
-        message.hidden = true;
-        window.localStorage.setItem("ekal-mahila-logged-in", "true");
-        window.location.href = "/userdashboard";
-    });
-
-    passwordLoginForm.addEventListener("reset", () => {
-        message.hidden = true;
-        message.textContent = "";
-    });
-}
-
-const loggedIn = window.localStorage.getItem("ekal-mahila-logged-in") === "true";
-
-if (loggedIn) {
-    document.querySelectorAll('.primary-navigation .nav-link, .registration-login, a[href="/login"], a[href="/registration"]').forEach((link) => {
-        link.style.display = "none";
-    });
-    document.querySelectorAll('.registration-brand, .brand').forEach((logo) => {
-        logo.style.pointerEvents = "none";
-    });
-}
-
 const businessForm = document.querySelector("#business-details-form");
 
 if (businessForm) {

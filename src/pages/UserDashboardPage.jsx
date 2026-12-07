@@ -180,16 +180,7 @@ export default function UserDashboardPage() {
         </form>
       </div>
       <aside className="application-sidebar registration-sidebar" id="form-help">
-        <div className="sidebar-card registration-help-card">
-          <span className="sidebar-icon" aria-hidden="true"><i className="fa-solid fa-circle-info"></i></span>
-          <h3>फॉर्म भरने में मदद</h3>
-          <p>अपनी जानकारी प्रमाण-पत्रों से मिलाकर भरें। मोबाइल नंबर और आधार संख्या जांच लें।</p>
-          <ul>
-            <li>फाइल का आकार 5 MB तक रखें।</li>
-            <li>फोटो और प्रमाण साफ व पढ़ने योग्य हों।</li>
-            <li>लाल <b>*</b> वाले विवरण अनिवार्य हैं।</li>
-          </ul>
-        </div>
+
         <div className="sidebar-card sidebar-card-tint">
           <p className="section-kicker">योजना की मुख्य जानकारी</p>
           <div className="sidebar-stat"><i className="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i><strong>₹1.5 लाख</strong><span>तक मांगी गई सहायता</span></div>

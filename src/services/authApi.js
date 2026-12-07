@@ -64,6 +64,13 @@ export function loginAdmin(emailOrPhone, password) {
   });
 }
 
+export function loginUser(username, password) {
+  return request('login', {
+    method: 'POST',
+    body: { role: 'user', username, password },
+  });
+}
+
 export function refreshSession() {
   return request('refresh-token', { method: 'POST', csrf: true });
 }
@@ -72,7 +79,7 @@ export function getAuthenticatedUser() {
   return request('test-cookie-auth');
 }
 
-export function logoutAdmin() {
+export function logoutSession() {
   return request('logout', { method: 'POST', csrf: true });
 }
 

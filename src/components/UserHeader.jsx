@@ -1,6 +1,18 @@
 import React from 'react';
+import { useAuth } from '../context/AuthContext.jsx';
 
 export default function UserHeader() {
+  const { logout } = useAuth();
+
+  async function handleLogout() {
+    try {
+      await logout();
+      window.location.assign('/login');
+    } catch (error) {
+      window.alert(error.message || 'लॉग आउट नहीं हो सका। कृपया फिर से प्रयास करें।');
+    }
+  }
+
   return (
     <header className="user-dashboard-header">
       <a className="user-dashboard-brand" href="/" aria-label="UWCDS homepage">
@@ -18,6 +30,10 @@ export default function UserHeader() {
           <strong>आवेदक पोर्टल</strong>
           <small>मुख्यमंत्री एकल महिला स्वरोजगार योजना</small>
         </div>
+        <button className="user-dashboard-logout" type="button" onClick={handleLogout}>
+          <i className="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+          <span>लॉग आउट</span>
+        </button>
       </div>
     </header>
   );
