@@ -2,6 +2,7 @@ import React from 'react';
 import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter from '../components/SiteFooter.jsx';
 import ContactAccessibilityBar from '../components/ContactAccessibilityBar.jsx';
+import { imageUrl } from '../utils/imageUrl.js';
 
 /** Converted from the supplied bal-kalyan-nidhi.html; original wording and structure retained. */
 export default function BalKalyanPage() {
@@ -27,7 +28,7 @@ export default function BalKalyanPage() {
         </ul>
       </aside>
       <figure className="scheme-detail-image">
-        <img src="/assets/images/बाल कल्याण निधि  (1).JPG.jpeg" alt="बाल कल्याण निधि से संबंधित योजना चित्र" />
+        <img src={imageUrl('बाल कल्याण निधि  (1).JPG.jpeg')} alt="बाल कल्याण निधि से संबंधित योजना चित्र" />
         <figcaption>बाल कल्याण निधि</figcaption>
       </figure>
     </div>
@@ -56,7 +57,7 @@ export default function BalKalyanPage() {
   </div>
 </main> <footer className="reference-footer">
   <div className="reference-container reference-footer-inner">
-    <a className="reference-footer-brand" href="/"><img src="/assets/images/uk_logo.jpeg" alt="" /><span><strong>UWCDS</strong><br />Uttarakhand Women & Child Development Society</span></a>
+    <a className="reference-footer-brand" href="/"><img src={imageUrl('uk_logo.jpeg')} alt="" /><span><strong>UWCDS</strong><br />Uttarakhand Women & Child Development Society</span></a>
     <div className="reference-footer-links"><strong>महत्वपूर्ण लिंक</strong><a href="/">मुखपृष्ठ</a><a href="/#yojana">एकल महिला योजना</a></div>
     <div className="reference-footer-links"><strong>अन्य योजनाएँ</strong><a href="/uttarakhand-mahila-samekit-vikas-yojana">समेकित विकास योजना</a><a href="/mukhyamantri-mahila-satat-ajivika-yojana">सतत आजीविका योजना</a></div>
     <p className="reference-footer-motto">सशक्त नारी – समृद्ध उत्तराखंड</p>

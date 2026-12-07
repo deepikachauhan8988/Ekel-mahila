@@ -2,6 +2,7 @@ import React from 'react';
 import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter from '../components/SiteFooter.jsx';
 import ContactAccessibilityBar from '../components/ContactAccessibilityBar.jsx';
+import { imageUrl } from '../utils/imageUrl.js';
 
 /** Converted from the supplied anganwadi-kalyan-kosh.html; original wording and structure retained. */
 export default function AnganwadiKalyanPage() {
@@ -26,7 +27,7 @@ export default function AnganwadiKalyanPage() {
         </ul>
       </aside>
       <figure className="scheme-detail-image">
-        <img src="/assets/images/मुख्यमंत्री महिला एवं बाल बहुमुखी सहायता निधि.JPG.jpeg" alt="महिला एवं बाल कल्याण से संबंधित सांकेतिक चित्र" />
+        <img src={imageUrl('मुख्यमंत्री महिला एवं बाल बहुमुखी सहायता निधि.JPG.jpeg')} alt="महिला एवं बाल कल्याण से संबंधित सांकेतिक चित्र" />
         <figcaption>योजना परिचय हेतु सांकेतिक चित्र</figcaption>
       </figure>
     </div>
@@ -53,7 +54,7 @@ export default function AnganwadiKalyanPage() {
   </div>
 </main> <footer className="reference-footer">
   <div className="reference-container reference-footer-inner">
-    <a className="reference-footer-brand" href="/"><img src="/assets/images/uk_logo.jpeg" alt="" /><span><strong>UWCDS</strong><br />Uttarakhand Women & Child Development Society</span></a>
+    <a className="reference-footer-brand" href="/"><img src={imageUrl('uk_logo.jpeg')} alt="" /><span><strong>UWCDS</strong><br />Uttarakhand Women & Child Development Society</span></a>
     <div className="reference-footer-links"><strong>महत्वपूर्ण लिंक</strong><a href="/">मुखपृष्ठ</a><a href="/#yojana">एकल महिला योजना</a></div>
     <div className="reference-footer-links"><strong>अन्य योजनाएँ</strong><a href="/bal-kalyan-nidhi">बाल कल्याण निधि</a><a href="/mukhyamantri-mahila-bal-bahumukhi-nidhi">बहुमुखी निधि</a></div>
     <p className="reference-footer-motto">सशक्त नारी – समृद्ध उत्तराखंड</p>

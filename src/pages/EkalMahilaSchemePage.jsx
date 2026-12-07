@@ -2,6 +2,7 @@ import React from 'react';
 import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter from '../components/SiteFooter.jsx';
 import ContactAccessibilityBar from '../components/ContactAccessibilityBar.jsx';
+import { imageUrl } from '../utils/imageUrl.js';
 
 /** Converted from the supplied mukhyamantri-ekal-mahila-swarojgar-yojana.html; original wording and structure retained. */
 export default function EkalMahilaSchemePage() {
@@ -27,7 +28,7 @@ export default function EkalMahilaSchemePage() {
         </ul>
       </aside>
       <figure className="scheme-detail-image">
-        <img src="/assets/images/मुख्यमंत्री एकल महिला स्वरोजगार योजना.JPG.jpeg" alt="मुख्यमंत्री एकल महिला स्वरोजगार योजना के कार्यक्रम में महिलाएँ" />
+        <img src={imageUrl('मुख्यमंत्री एकल महिला स्वरोजगार योजना.JPG.jpeg')} alt="मुख्यमंत्री एकल महिला स्वरोजगार योजना के कार्यक्रम में महिलाएँ" />
         <figcaption>मुख्यमंत्री एकल महिला स्वरोजगार योजना</figcaption>
       </figure>
     </div>
@@ -106,7 +107,7 @@ export default function EkalMahilaSchemePage() {
   </div>
 </main> <footer className="reference-footer">
   <div className="reference-container reference-footer-inner">
-    <a className="reference-footer-brand" href="/"><img src="/assets/images/uk_logo.jpeg" alt="" /><span><strong>UWCDS</strong><br />Uttarakhand Women & Child Development Society</span></a>
+    <a className="reference-footer-brand" href="/"><img src={imageUrl('uk_logo.jpeg')} alt="" /><span><strong>UWCDS</strong><br />Uttarakhand Women & Child Development Society</span></a>
     <div className="reference-footer-links"><strong>महत्वपूर्ण लिंक</strong><a href="/">मुखपृष्ठ</a><a href="/#yojana">एकल महिला योजना</a></div>
     <div className="reference-footer-links"><strong>अन्य योजनाएँ</strong><a href="/uttarakhand-mahila-samekit-vikas-yojana">समेकित विकास योजना</a><a href="/mukhyamantri-mahila-satat-ajivika-yojana">सतत आजीविका योजना</a></div>
     <p className="reference-footer-motto">सशक्त नारी – समृद्ध उत्तराखंड</p>

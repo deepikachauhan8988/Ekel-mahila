@@ -94,7 +94,7 @@ export default function UserDashboardPage() {
           <a href="#step-title-3"><span><i className="fa-solid fa-file-upload" aria-hidden="true"></i></span><b>दस्तावेज<br />एवं घोषणा</b></a>
           <a href="#business-details-title" data-process-business=""><span><i className="fa-solid fa-store" aria-hidden="true"></i></span><b>व्यवसाय विवरण<br />सम्बन्धी प्रपत्र</b></a>
         </div>
-        <form className="application-card registration-form" id="application-form" noValidate ref={applicationFormRef}>
+        <form className="application-card registration-form" id="application-form" data-single-page noValidate ref={applicationFormRef}>
           <div className="form-topline">
             <div>
               <p className="section-kicker">मुख्यमंत्री एकल महिला स्वरोजगार योजना</p>
@@ -269,3 +269,4 @@ export default function UserDashboardPage() {
     </div>
   );
 }
+

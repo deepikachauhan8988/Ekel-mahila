@@ -1,5 +1,6 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
+import { imageUrl } from '../utils/imageUrl.js';
 
 export default function UserHeader() {
   const { logout } = useAuth();
@@ -16,7 +17,7 @@ export default function UserHeader() {
   return (
     <header className="user-dashboard-header">
       <a className="user-dashboard-brand" href="/" aria-label="UWCDS homepage">
-        <img src="/assets/images/uk_logo.jpeg" alt="" />
+        <img src={imageUrl('uk_logo.jpeg')} alt="" />
         <span>
           <strong>UWCDS</strong>
           <small>Applicant Portal</small>

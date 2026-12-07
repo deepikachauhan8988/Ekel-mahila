@@ -2,6 +2,7 @@ import React from 'react';
 import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter from '../components/SiteFooter.jsx';
 import ContactAccessibilityBar from '../components/ContactAccessibilityBar.jsx';
+import { imageUrl } from '../utils/imageUrl.js';
 
 /** Converted from the supplied about-uwcds.html; original wording and structure retained. */
 export default function AboutPage() {
@@ -132,7 +133,7 @@ export default function AboutPage() {
   </section>
 </main> <footer className="reference-footer">
   <div className="reference-container reference-footer-inner">
-    <a className="reference-footer-brand" href="/"><img src="/assets/images/uk_logo.jpeg" alt="" /><span><strong>UWCDS</strong><br />Uttarakhand Women & Child Development Society</span></a>
+    <a className="reference-footer-brand" href="/"><img src={imageUrl('uk_logo.jpeg')} alt="" /><span><strong>UWCDS</strong><br />Uttarakhand Women & Child Development Society</span></a>
     <div className="reference-footer-links"><strong>महत्वपूर्ण लिंक</strong><a href="/">मुखपृष्ठ</a><a href="/#yojana">हमारी योजनाएँ</a></div>
     <div className="reference-footer-links"><strong>सहायता</strong><a href="/login">आवेदक लॉगिन</a><a href="/admin-login">Admin Login</a></div>
     <p className="reference-footer-motto">सशक्त नारी – समृद्ध उत्तराखंड</p>

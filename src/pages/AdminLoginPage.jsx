@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import SiteHeader from '../components/SiteHeader.jsx';
 import ContactAccessibilityBar from '../components/ContactAccessibilityBar.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { imageUrl } from '../utils/imageUrl.js';
 
 /** Converted from the supplied admin-login.html; original wording and structure retained. */
 export default function AdminLoginPage() {
@@ -54,31 +55,31 @@ export default function AdminLoginPage() {
         <div className="admin-login-intro">
           <div className="admin-login-scheme-carousel" data-admin-scheme-carousel="" role="img" aria-label="UWCDS की सात योजनाओं की तस्वीरें">
             <figure className="admin-login-scheme-slide is-active" data-admin-scheme-slide="" aria-hidden="false">
-              <img src="/assets/images/मुख्यमंत्री एकल महिला स्वरोजगार योजना.JPG.jpeg" alt="" />
+              <img src={imageUrl('मुख्यमंत्री एकल महिला स्वरोजगार योजना.JPG.jpeg')} alt="" />
               <figcaption>मुख्यमंत्री एकल महिला स्वरोजगार योजना</figcaption>
             </figure>
             <figure className="admin-login-scheme-slide" data-admin-scheme-slide="" aria-hidden="true">
-              <img src="/assets/images/उत्तराखण्ड महिला समेकित विकास योजना (1).jpg.jpeg" alt="" />
+              <img src={imageUrl('उत्तराखण्ड महिला समेकित विकास योजना (1).jpg.jpeg')} alt="" />
               <figcaption>उत्तराखण्ड महिला समेकित विकास योजना</figcaption>
             </figure>
             <figure className="admin-login-scheme-slide" data-admin-scheme-slide="" aria-hidden="true">
-              <img src="/assets/images/मुख्यमंत्री महिला सतत् आजीविका योजना.jpeg" alt="" />
+              <img src={imageUrl('मुख्यमंत्री महिला सतत् आजीविका योजना.jpeg')} alt="" />
               <figcaption>मुख्यमंत्री महिला सतत आजीविका योजना</figcaption>
             </figure>
             <figure className="admin-login-scheme-slide" data-admin-scheme-slide="" aria-hidden="true">
-              <img src="/assets/images/सैनेटरी नैपकिन वैंण्डिंग मशीन (1).jpeg" alt="" />
+              <img src={imageUrl('सैनेटरी नैपकिन वैंण्डिंग मशीन (1).jpeg')} alt="" />
               <figcaption>मेरी सहेली सैनेटरी नैपकिन योजना</figcaption>
             </figure>
             <figure className="admin-login-scheme-slide" data-admin-scheme-slide="" aria-hidden="true">
-              <img src="/assets/images/मुख्यमंत्री महिला एवं बाल बहुमुखी सहायता निधि.JPG.jpeg" alt="" />
+              <img src={imageUrl('मुख्यमंत्री महिला एवं बाल बहुमुखी सहायता निधि.JPG.jpeg')} alt="" />
               <figcaption>आंगनवाड़ी कल्याण कोष</figcaption>
             </figure>
             <figure className="admin-login-scheme-slide" data-admin-scheme-slide="" aria-hidden="true">
-              <img src="/assets/images/बाल कल्याण निधि  (1).JPG.jpeg" alt="" />
+              <img src={imageUrl('बाल कल्याण निधि  (1).JPG.jpeg')} alt="" />
               <figcaption>बाल कल्याण निधि</figcaption>
             </figure>
             <figure className="admin-login-scheme-slide" data-admin-scheme-slide="" aria-hidden="true">
-              <img src="/assets/images/मुख्यमंत्री महिला एवं बाल बहुमुखी सहायता निधि.JPG.jpeg" alt="" />
+              <img src={imageUrl('मुख्यमंत्री महिला एवं बाल बहुमुखी सहायता निधि.JPG.jpeg')} alt="" />
               <figcaption>मुख्यमंत्री महिला एवं बाल बहुमुखी निधि</figcaption>
             </figure>
             <div className="admin-login-scheme-indicators" aria-hidden="true"> <span className="is-current"></span><span></span><span></span><span></span><span></span><span></span><span></span> </div>
@@ -118,7 +119,7 @@ export default function AdminLoginPage() {
   </section>
 </main> <footer className="reference-footer">
   <div className="reference-container reference-footer-inner">
-    <a className="reference-footer-brand" href="/"><img src="/assets/images/uk_logo.jpeg" alt="" /><span><strong>UWCDS</strong><br />Uttarakhand Women & Child Development Society</span></a>
+    <a className="reference-footer-brand" href="/"><img src={imageUrl('uk_logo.jpeg')} alt="" /><span><strong>UWCDS</strong><br />Uttarakhand Women & Child Development Society</span></a>
     <div className="reference-footer-links"><strong>महत्वपूर्ण लिंक</strong><a href="/">मुखपृष्ठ</a><a href="/#yojana">हमारी योजनाएँ</a></div>
     <p className="reference-footer-motto">सशक्त नारी · समृद्ध उत्तराखंड</p>
   </div>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { imageUrl } from '../utils/imageUrl.js';
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -7,7 +8,7 @@ export default function SiteHeader() {
     <header className="site-header registration-header">
       <div className="registration-container registration-nav-row">
         <a className="registration-brand" href="/">
-          <img src="/assets/images/uk_logo.jpeg" alt="" />
+          <img src={imageUrl('uk_logo.jpeg')} alt="" />
           <span><strong>UWCDS</strong><small>Uttarakhand Women &amp; Child Development Society</small><strong>Deptt. Of Women Empowerment &amp; Child Development Uttarakhand</strong></span>
         </a>
         <button className="menu-toggle registration-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(v => !v)}><span></span><span></span><span></span><b lang="en">Menu</b></button>

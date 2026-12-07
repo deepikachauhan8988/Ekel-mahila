@@ -2,6 +2,7 @@ import React from 'react';
 import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter from '../components/SiteFooter.jsx';
 import ContactAccessibilityBar from '../components/ContactAccessibilityBar.jsx';
+import { imageUrl } from '../utils/imageUrl.js';
 
 /** Converted from the supplied index.html; original wording and structure retained. */
 export default function HomePage() {
@@ -11,7 +12,7 @@ export default function HomePage() {
   <section className="reference-hero scheme-carousel" id="yojana" data-carousel="" data-interval="7000" aria-label="UWCDS की सात योजनाएँ">
     <div className="scheme-carousel-track">
       <article className="scheme-carousel-slide slide-active" data-slide="" aria-hidden="false">
-        <div className="reference-hero-photo" aria-hidden="true"><img src="/assets/images/मुख्यमंत्री एकल महिला स्वरोजगार योजना.JPG.jpeg" alt="" fetchPriority="high" /></div>
+        <div className="reference-hero-photo" aria-hidden="true"><img src={imageUrl('मुख्यमंत्री एकल महिला स्वरोजगार योजना.JPG.jpeg')} alt="" fetchPriority="high" /></div>
         <div className="reference-container reference-hero-inner">
           <div className="reference-hero-copy">
             <p className="reference-hero-eyebrow">UWCDS · एकल महिला स्वरोजगार</p>
@@ -36,7 +37,7 @@ export default function HomePage() {
         </div>
       </article>
       <article className="scheme-carousel-slide" data-slide="" aria-hidden="true">
-        <div className="reference-hero-photo" aria-hidden="true"><img data-src="/assets/images/उत्तराखण्ड महिला समेकित विकास योजना (1).jpg.jpeg" alt="" loading="lazy" /></div>
+        <div className="reference-hero-photo" aria-hidden="true"><img data-src={imageUrl('उत्तराखण्ड महिला समेकित विकास योजना (1).jpg.jpeg')} alt="" loading="lazy" /></div>
         <div className="reference-container reference-hero-inner">
           <div className="reference-hero-copy">
             <p className="reference-hero-eyebrow">UWCDS · महिला विकास</p>
@@ -61,7 +62,7 @@ export default function HomePage() {
         </div>
       </article>
       <article className="scheme-carousel-slide" data-slide="" aria-hidden="true">
-        <div className="reference-hero-photo" aria-hidden="true"><img data-src="/assets/images/मुख्यमंत्री महिला सतत् आजीविका योजना.jpeg" alt="" loading="lazy" /></div>
+        <div className="reference-hero-photo" aria-hidden="true"><img data-src={imageUrl('मुख्यमंत्री महिला सतत् आजीविका योजना.jpeg')} alt="" loading="lazy" /></div>
         <div className="reference-container reference-hero-inner">
           <div className="reference-hero-copy">
             <p className="reference-hero-eyebrow">UWCDS · कौशल और आजीविका</p>
@@ -86,7 +87,7 @@ export default function HomePage() {
         </div>
       </article>
       <article className="scheme-carousel-slide" data-slide="" aria-hidden="true">
-        <div className="reference-hero-photo" aria-hidden="true"><img data-src="/assets/images/सैनेटरी नैपकिन वैंण्डिंग मशीन (1).jpeg" alt="" loading="lazy" /></div>
+        <div className="reference-hero-photo" aria-hidden="true"><img data-src={imageUrl('सैनेटरी नैपकिन वैंण्डिंग मशीन (1).jpeg')} alt="" loading="lazy" /></div>
         <div className="reference-container reference-hero-inner">
           <div className="reference-hero-copy">
             <p className="reference-hero-eyebrow">UWCDS · स्वास्थ्य और स्वच्छता</p>
@@ -111,7 +112,7 @@ export default function HomePage() {
         </div>
       </article>
       <article className="scheme-carousel-slide" data-slide="" aria-hidden="true">
-        <div className="reference-hero-photo" aria-hidden="true"><img data-src="/assets/images/मुख्यमंत्री महिला एवं बाल बहुमुखी सहायता निधि.JPG.jpeg" alt="" loading="lazy" /></div>
+        <div className="reference-hero-photo" aria-hidden="true"><img data-src={imageUrl('मुख्यमंत्री महिला एवं बाल बहुमुखी सहायता निधि.JPG.jpeg')} alt="" loading="lazy" /></div>
         <div className="reference-container reference-hero-inner">
           <div className="reference-hero-copy">
             <p className="reference-hero-eyebrow">UWCDS · आंगनवाड़ी कर्मियों का कल्याण</p>
@@ -136,7 +137,7 @@ export default function HomePage() {
         </div>
       </article>
       <article className="scheme-carousel-slide" data-slide="" aria-hidden="true">
-        <div className="reference-hero-photo" aria-hidden="true"><img data-src="/assets/images/बाल कल्याण निधि  (1).JPG.jpeg" alt="" loading="lazy" /></div>
+        <div className="reference-hero-photo" aria-hidden="true"><img data-src={imageUrl('बाल कल्याण निधि  (1).JPG.jpeg')} alt="" loading="lazy" /></div>
         <div className="reference-container reference-hero-inner">
           <div className="reference-hero-copy">
             <p className="reference-hero-eyebrow">UWCDS · बाल विकास और शिक्षा</p>
@@ -161,7 +162,7 @@ export default function HomePage() {
         </div>
       </article>
       <article className="scheme-carousel-slide" data-slide="" aria-hidden="true">
-        <div className="reference-hero-photo" aria-hidden="true"><img data-src="/assets/images/मुख्यमंत्री महिला एवं बाल बहुमुखी सहायता निधि.JPG.jpeg" alt="" loading="lazy" /></div>
+        <div className="reference-hero-photo" aria-hidden="true"><img data-src={imageUrl('मुख्यमंत्री महिला एवं बाल बहुमुखी सहायता निधि.JPG.jpeg')} alt="" loading="lazy" /></div>
         <div className="reference-container reference-hero-inner">
           <div className="reference-hero-copy">
             <p className="reference-hero-eyebrow">UWCDS · महिला एवं बाल कल्याण</p>
@@ -195,7 +196,7 @@ export default function HomePage() {
       <div className="home-dashboard-left">
         <div className="home-leaders" aria-label="विभागीय अधिकारी">
           <article className="home-leader-card">
-            <img src="/assets/images/secretory.png" alt="श्री चन्द्रेश कुमार यादव, सचिव" loading="lazy" />
+            <img src={imageUrl('secretory.png')} alt="श्री चन्द्रेश कुमार यादव, सचिव" loading="lazy" />
             <div>
               <h2>श्री चन्द्रेश कुमार यादव (आई.ए.एस.)</h2>
               <p className="home-card-eyebrow">सचिव, महिला सशक्तीकरण एवं बाल विकास विभाग , </p>
@@ -205,7 +206,7 @@ export default function HomePage() {
             </div>
           </article>
           <article className="home-leader-card">
-            <img src="/assets/images/director-wecd.png" alt="श्री बंशी लाल राणा, निदेशक" loading="lazy" />
+            <img src={imageUrl('director-wecd.png')} alt="श्री बंशी लाल राणा, निदेशक" loading="lazy" />
             <div>
               <h2>श्री बंशी लाल राणा (आई.ए.एस.)</h2>
               <p className="home-card-eyebrow">निदेशक</p>
@@ -297,7 +298,7 @@ export default function HomePage() {
   </section>
 </main> <footer className="reference-footer" id="sampark">
   <div className="reference-container reference-footer-inner">
-    <a className="reference-footer-brand" href="/"> <img src="/assets/images/uk_logo.jpeg" alt="" /> <span><strong>UWCDS</strong><br />Uttarakhand Women & Child Development Society</span> </a>
+    <a className="reference-footer-brand" href="/"> <img src={imageUrl('uk_logo.jpeg')} alt="" /> <span><strong>UWCDS</strong><br />Uttarakhand Women & Child Development Society</span> </a>
     <div className="reference-footer-links"><strong>महत्वपूर्ण लिंक</strong><a href="/">मुखपृष्ठ</a><a href="#yojana">हमारी योजनाएँ</a><a href="/about-uwcds">About UWCDS</a></div>
     <div className="reference-footer-links"><strong>सहायता</strong><a href="/mukhyamantri-ekal-mahila-swarojgar-yojana#patrata">पात्रता</a><a href="/mukhyamantri-ekal-mahila-swarojgar-yojana#dastavez">आवश्यक दस्तावेज</a><a href="/registration">नया पंजीकरण</a></div>
     <p className="reference-footer-motto">सशक्त नारी – समृद्ध उत्तराखंड</p>
